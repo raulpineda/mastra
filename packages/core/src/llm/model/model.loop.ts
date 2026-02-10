@@ -169,6 +169,8 @@ export class MastraLLMVNext extends MastraBase {
     maxProcessorRetries,
     processorStates,
     activeTools,
+    logger: observabilityLogger,
+    metrics: observabilityMetrics,
   }: ModelLoopStreamArgs<Tools, OUTPUT>): MastraModelOutput<OUTPUT> {
     let stopWhenToUse;
 
@@ -242,6 +244,8 @@ export class MastraLLMVNext extends MastraBase {
         maxProcessorRetries,
         processorStates,
         activeTools,
+        logger: observabilityLogger,
+        metrics: observabilityMetrics,
         options: {
           ...options,
           onStepFinish: async props => {
